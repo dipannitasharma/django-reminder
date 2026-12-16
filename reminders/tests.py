@@ -2,9 +2,10 @@ from datetime import date, datetime, time, timezone as tz
 from django.contrib.auth import get_user_model
 from django.core import mail
 from rest_framework.test import APITestCase
+from django.core.management import call_command
 
 from .models import Reminder
-from .tasks import send_due_reminders
+
 
 
 class ReminderTests(APITestCase):
@@ -25,7 +26,7 @@ class ReminderTests(APITestCase):
             "title": "DSA", "start_date": "2030-01-01", "time_of_day": "20:00",
             "recurrence": "daily"}, format="json")
         Reminder.objects.update(next_run_at=datetime(2020, 1, 1, tzinfo=tz.utc))
-        send_due_reminders()
+        call_command("send_due_reminders")
         self.assertEqual(len(mail.outbox), 1)
         self.assertGreater(Reminder.objects.get().next_run_at.year, 2020)
 
