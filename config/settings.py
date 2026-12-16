@@ -68,7 +68,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # ---------- Database ----------
 # If DB_NAME is set (server) use PostgreSQL, otherwise SQLite (your laptop).
 if os.getenv("DATABASE_URL"):
-    DATABASES = {"default": dj_database_url.config(conn_max_age=600)}
+    DATABASES = {"default": dj_database_url.config(conn_max_age=0, ssl_require=True)}
 else:
     DATABASES = {
         'default': {
@@ -129,4 +129,6 @@ if os.getenv("EMAIL_HOST_USER"):
     DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+CRON_SECRET = os.getenv("CRON_SECRET", "")
 
